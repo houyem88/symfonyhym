@@ -1,0 +1,27 @@
+{# templates/author/list.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des auteurs{% endblock %}
+
+{% block body %}
+  <h1>Liste des auteurs</h1>
+
+  {% set authors = authors|default([]) %}
+
+  {% if authors is not empty %}
+    <ul>
+      {% for author in authors %}
+        <li style="margin-bottom:12px;">
+          <img src="{{ asset('assets/images/' ~ author.picture) }}" 
+               alt="{{ author.username }}" 
+               style="width:100px;height:auto;margin-right:10px;vertical-align:middle;">
+          <strong>{{ author.username|upper }}</strong>
+          <span> — {{ author.email }}</span>
+          <span> — livres : {{ author.nb_books }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Aucun auteur trouvé.</p>
+  {% endif %}
+{% endblock %}

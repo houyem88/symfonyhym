@@ -1,0 +1,16 @@
+{{nom}}
+{#ceci un commentaire#}
+{% set A=4 %}
+{{ A}}
+{% if 'Fabien' starts with 'F' %}
+commence par F
+{% endif %}
+{#Exemples des filtres #}
+{{"&hello3A24"|lower|trim('&')}}
+<a href={{path('afficher')}}>
+Lien1
+</a>
+<a href={{url('afficher')}}>
+Lien2
+</a>
+<img src="{{asset('assets/images/1.jpg')}}">
